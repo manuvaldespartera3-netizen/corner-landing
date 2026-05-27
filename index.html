@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Córner — La app para escuelas de fútbol base</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --azul: #1a56db;
+  --azul-claro: #3b82f6;
+  --azul-brillo: #60a5fa;
+  --negro: #060810;
+  --gris-oscuro: #0d1117;
+  --gris: #161b27;
+  --borde: #1e2636;
+  --texto: #e2e8f0;
+  --texto-suave: #64748b;
+  --blanco: #ffffff;
+  --verde: #22c55e;
+  --naranja: #f59e0b;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--negro);
+  color: var(--texto);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ─── NOISE TEXTURE ─── */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 18px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(6,8,16,0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(30,38,54,0.5);
+}
+
+.logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: -0.5px;
+  color: var(--blanco);
+}
+.logo span { color: var(--azul-claro); }
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--texto-suave);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--blanco); }
+
+.btn-nav {
+  background: var(--azul);
+  color: #fff !important;
+  padding: 9px 20px;
+  border-radius: 8px;
+  font-weight: 600 !important;
+  transition: background .2s !important;
+}
+.btn-nav:hover { background: var(--azul-claro) !important; color:#fff !important; }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 140px 40px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 800px; height: 800px;
+  background: radial-gradient(ellipse, rgba(26,86,219,.18) 0%, transparent 70%);
+  top: -200px; left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.hero-glow2 {
+  position: absolute;
+  width: 500px; height: 500px;
+  background: radial-gradient(ellipse, rgba(59,130,246,.1) 0%, transparent 70%);
+  bottom: 0; right: -100px;
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 1100px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(26,86,219,.15);
+  border: 1px solid rgba(59,130,246,.3);
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--azul-brillo);
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.hero-tag::before { content:'⚽'; font-size:14px; }
+
+h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(48px, 6vw, 78px);
+  line-height: .95;
+  letter-spacing: -1px;
+  color: var(--blanco);
+  margin-bottom: 24px;
+}
+h1 em {
+  font-style: normal;
+  color: var(--azul-claro);
+  display: block;
+}
+
+.hero-desc {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--texto-suave);
+  margin-bottom: 40px;
+  max-width: 420px;
+  font-weight: 400;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--azul);
+  color: #fff;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all .2s;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background: var(--azul-claro);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 30px rgba(26,86,219,.4);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--texto);
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--borde);
+  transition: all .2s;
+  cursor: pointer;
+}
+.btn-ghost:hover {
+  border-color: var(--azul-claro);
+  color: var(--azul-claro);
+}
+
+.hero-stats {
+  display: flex;
+  gap: 32px;
+  margin-top: 48px;
+}
+.stat-item { }
+.stat-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--blanco);
+  display: block;
+}
+.stat-lbl {
+  font-size: 12px;
+  color: var(--texto-suave);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  font-weight: 500;
+}
+
+/* ─── APP MOCKUP ─── */
+.mockup-wrap {
+  position: relative;
+}
+
+.mockup-screen {
+  background: var(--gris-oscuro);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 40px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.05);
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.mockup-bar {
+  background: #0d1520;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--borde);
+}
+.mockup-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+}
+.mockup-bar-title {
+  flex:1;
+  text-align: center;
+  font-size: 11px;
+  color: var(--texto-suave);
+  font-weight: 500;
+}
+
+.mockup-nav {
+  background: #0a0f1a;
+  padding: 8px 12px;
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--borde);
+  flex-wrap: wrap;
+}
+.mnav-item {
+  font-size: 9px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  color: var(--texto-suave);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.mnav-item.act {
+  background: rgba(26,86,219,.3);
+  color: var(--azul-brillo);
+}
+
+.mockup-body { padding: 14px; }
+
+.mockup-section-title {
+  font-size: 10px;
+  color: var(--texto-suave);
+  text-transform: uppercase;
+  letter-spacing:.5px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.mockup-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.mcard {
+  background: var(--gris);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 10px;
+}
+.mcard-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--blanco);
+}
+.mcard-lbl { font-size: 9px; color: var(--texto-suave); }
+
+.mockup-jugadores { display: flex; flex-direction: column; gap: 6px; }
+.mjug {
+  background: var(--gris);
+  border: 1px solid var(--borde);
+  border-radius: 7px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mjug-ico {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--azul), var(--azul-claro));
+  display: flex; align-items:center; justify-content:center;
+  font-size: 12px; flex-shrink:0;
+}
+.mjug-name { font-size: 10px; font-weight: 600; color: var(--blanco); flex:1; }
+.mjug-group { font-size: 9px; color: var(--texto-suave); }
+.mbadge {
+  font-size: 8px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.mbadge-v { background: rgba(34,197,94,.15); color: #22c55e; }
+.mbadge-r { background: rgba(239,68,68,.12); color: #ef4444; }
+
+/* ─── BADGE FLOTANTE ─── */
+.mockup-badge {
+  position: absolute;
+  background: var(--gris-oscuro);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 8px 32px rgba(0,0,0,.5);
+  white-space: nowrap;
+}
+.mockup-badge.top {
+  top: -20px; right: -30px;
+  animation: float 4s ease-in-out infinite;
+  animation-delay: .5s;
+}
+.mockup-badge.bottom {
+  bottom: 30px; left: -30px;
+  animation: float 4s ease-in-out infinite;
+  animation-delay: 1s;
+}
+.badge-ico { font-size: 20px; }
+.badge-text { }
+.badge-title { font-size: 11px; font-weight: 600; color: var(--blanco); }
+.badge-sub { font-size: 10px; color: var(--texto-suave); }
+
+/* ─── SECCIÓN GENÉRICA ─── */
+section {
+  padding: 100px 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.section-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--azul-claro);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 900;
+  color: var(--blanco);
+  line-height: 1;
+  letter-spacing: -.5px;
+  margin-bottom: 20px;
+}
+
+.section-desc {
+  font-size: 16px;
+  color: var(--texto-suave);
+  max-width: 520px;
+  line-height: 1.7;
+  margin-bottom: 60px;
+}
+
+.container { max-width: 1100px; margin: 0 auto; }
+
+/* ─── PROBLEMA ─── */
+.problema-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.problema-card {
+  background: var(--gris-oscuro);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.problema-card::before {
+  content:'';
+  position:absolute;
+  top:0; left:0; right:0;
+  height:3px;
+  background: linear-gradient(90deg, #ef4444, transparent);
+}
+.p-ico { font-size: 28px; margin-bottom: 14px; display: block; }
+.p-title { font-size: 16px; font-weight: 700; color: var(--blanco); margin-bottom: 8px; }
+.p-text { font-size: 13px; color: var(--texto-suave); line-height: 1.6; }
+
+/* ─── FUNCIONALIDADES ─── */
+.feats-bg {
+  background: var(--gris-oscuro);
+  border-top: 1px solid var(--borde);
+  border-bottom: 1px solid var(--borde);
+}
+
+.feats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--borde);
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.feat-item {
+  background: var(--gris-oscuro);
+  padding: 32px 28px;
+  transition: background .2s;
+  cursor: default;
+}
+.feat-item:hover { background: var(--gris); }
+
+.feat-ico {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: rgba(26,86,219,.15);
+  border: 1px solid rgba(59,130,246,.2);
+  display: flex; align-items:center; justify-content:center;
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+.feat-title { font-size: 15px; font-weight: 700; color: var(--blanco); margin-bottom: 8px; }
+.feat-desc { font-size: 13px; color: var(--texto-suave); line-height: 1.6; }
+
+/* ─── QUIÉN SOY ─── */
+.quien-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.quien-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(34,197,94,.1);
+  border: 1px solid rgba(34,197,94,.2);
+  color: #22c55e;
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.quien-text {
+  font-size: 16px;
+  color: var(--texto-suave);
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+.quien-firma {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--blanco);
+  margin-top: 28px;
+}
+.quien-firma span { color: var(--texto-suave); font-size: 14px; font-family: 'DM Sans', sans-serif; font-weight: 400; display: block; margin-top: 2px; }
+
+.quien-visual {
+  background: var(--gris-oscuro);
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  padding: 32px;
+  position: relative;
+}
+.quien-visual::before {
+  content:'';
+  position:absolute;
+  inset:-1px;
+  border-radius:20px;
+  background: linear-gradient(135deg, rgba(26,86,219,.3), transparent 60%);
+  pointer-events:none;
+}
+.ql { margin-bottom: 16px; }
+.ql-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--borde);
+}
+.ql-item:last-child { border-bottom: none; }
+.ql-check {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: rgba(34,197,94,.15);
+  border: 1px solid rgba(34,197,94,.3);
+  display: flex; align-items:center; justify-content:center;
+  font-size: 10px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.ql-txt { font-size: 14px; color: var(--texto); font-weight: 500; }
+.ql-sub { font-size: 12px; color: var(--texto-suave); }
+
+/* ─── PRECIOS ─── */
+.precios-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.precio-card {
+  background: var(--gris-oscuro);
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  padding: 36px 32px;
+  position: relative;
+  transition: transform .2s;
+}
+.precio-card:hover { transform: translateY(-4px); }
+
+.precio-card.destacado {
+  border-color: var(--azul);
+  background: linear-gradient(160deg, rgba(26,86,219,.12) 0%, var(--gris-oscuro) 60%);
+}
+.precio-card.destacado::before {
+  content:'MÁS POPULAR';
+  position:absolute;
+  top:-12px; left:50%;
+  transform: translateX(-50%);
+  background: var(--azul);
+  color:#fff;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1px;
+  padding:4px 14px;
+  border-radius:100px;
+}
+
+.precio-name {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--texto-suave);
+  margin-bottom: 16px;
+}
+.precio-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 54px;
+  font-weight: 900;
+  color: var(--blanco);
+  line-height: 1;
+}
+.precio-num sup { font-size: 24px; vertical-align: top; margin-top: 10px; display: inline-block; }
+.precio-per { font-size: 14px; color: var(--texto-suave); margin-bottom: 8px; }
+.precio-ahorro {
+  font-size: 12px;
+  color: var(--verde);
+  font-weight: 600;
+  margin-bottom: 28px;
+  min-height: 18px;
+}
+
+.precio-feats {
+  list-style: none;
+  margin-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.precio-feats li {
+  font-size: 13px;
+  color: var(--texto);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.4;
+}
+.precio-feats li::before {
+  content: '✓';
+  color: var(--verde);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.precio-btn {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  text-align: center;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all .2s;
+  cursor: pointer;
+  border: none;
+}
+.precio-btn-outline {
+  background: transparent;
+  border: 1px solid var(--borde);
+  color: var(--texto);
+}
+.precio-btn-outline:hover { border-color: var(--azul-claro); color: var(--azul-claro); }
+.precio-btn-fill {
+  background: var(--azul);
+  color: #fff;
+}
+.precio-btn-fill:hover { background: var(--azul-claro); box-shadow: 0 6px 20px rgba(26,86,219,.4); }
+
+.precio-nota {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+/* ─── FAQ ─── */
+.faq-grid { max-width: 680px; margin: 0 auto; }
+.faq-item {
+  border-bottom: 1px solid var(--borde);
+  padding: 24px 0;
+  cursor: pointer;
+}
+.faq-q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--blanco);
+  gap: 16px;
+}
+.faq-ico {
+  color: var(--azul-claro);
+  font-size: 20px;
+  flex-shrink: 0;
+  transition: transform .3s;
+}
+.faq-a {
+  font-size: 14px;
+  color: var(--texto-suave);
+  line-height: 1.7;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .3s ease, padding .3s;
+}
+.faq-item.open .faq-a { max-height: 200px; padding-top: 14px; }
+.faq-item.open .faq-ico { transform: rotate(45deg); }
+
+/* ─── CONTACTO ─── */
+.contacto-bg {
+  background: radial-gradient(ellipse at 50% 0%, rgba(26,86,219,.2) 0%, transparent 70%), var(--gris-oscuro);
+  border-top: 1px solid var(--borde);
+  border-bottom: 1px solid var(--borde);
+  text-align: center;
+}
+
+.contacto-inner { max-width: 600px; margin: 0 auto; }
+
+.contacto-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 40px;
+  text-align: left;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+.form-field label { font-size: 12px; font-weight: 600; color: var(--texto-suave); text-transform: uppercase; letter-spacing: .5px; }
+.form-field input, .form-field select, .form-field textarea {
+  background: var(--gris);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: var(--blanco);
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: border-color .2s;
+}
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+  border-color: var(--azul-claro);
+}
+.form-field select option { background: var(--gris-oscuro); }
+.form-field textarea { resize: vertical; min-height: 100px; }
+
+#formMsg {
+  display: none;
+  background: rgba(34,197,94,.1);
+  border: 1px solid rgba(34,197,94,.3);
+  border-radius: 10px;
+  padding: 16px;
+  color: var(--verde);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  padding: 40px;
+  border-top: 1px solid var(--borde);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 20px;
+  color: var(--blanco);
+}
+.footer-logo span { color: var(--azul-claro); }
+.footer-copy { font-size: 13px; color: var(--texto-suave); }
+
+/* ─── DIVIDER ─── */
+.divider {
+  width: 48px; height: 3px;
+  background: var(--azul);
+  border-radius: 2px;
+  margin-bottom: 24px;
+}
+
+/* ─── ANIMATE IN ─── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  nav { padding: 16px 20px; }
+  .nav-links { display: none; }
+  .hero { padding: 120px 20px 60px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+  .mockup-badge.top { display: none; }
+  .mockup-badge.bottom { display: none; }
+  section { padding: 70px 20px; }
+  .problema-grid { grid-template-columns: 1fr; }
+  .feats-grid { grid-template-columns: 1fr; }
+  .quien-grid { grid-template-columns: 1fr; }
+  .precios-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  footer { flex-direction: column; text-align: center; }
+  .hero-stats { gap: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Cór<span>ner</span></div>
+  <ul class="nav-links">
+    <li><a href="#funcionalidades">Funcionalidades</a></li>
+    <li><a href="#precios">Precios</a></li>
+    <li><a href="#quien">Quién lo hace</a></li>
+    <li><a href="#contacto" class="btn-nav">Pedir demo</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div class="fade-in">
+      <div class="hero-tag">Para escuelas de fútbol base</div>
+      <h1>Gestiona tu<em>escuela sin</em>caos.</h1>
+      <p class="hero-desc">
+        Jugadores, entrenadores, asistencia, pagos, notas y notificaciones para las familias. Todo en una app que funciona desde el móvil.
+      </p>
+      <div class="hero-ctas">
+        <a href="#contacto" class="btn-primary">⚽ Pedir demo gratuita</a>
+        <a href="#funcionalidades" class="btn-ghost">Ver qué incluye →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">100%</span>
+          <span class="stat-lbl">Desde el móvil</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">0€</span>
+          <span class="stat-lbl">Para empezar</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">48h</span>
+          <span class="stat-lbl">Para tenerla lista</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOCKUP -->
+    <div class="mockup-wrap fade-in" style="transition-delay:.2s">
+      <div class="mockup-badge top">
+        <div class="badge-ico">🔔</div>
+        <div class="badge-text">
+          <div class="badge-title">Nueva notificación</div>
+          <div class="badge-sub">Push a todas las familias</div>
+        </div>
+      </div>
+
+      <div class="mockup-screen">
+        <div class="mockup-bar">
+          <div class="mockup-dot" style="background:#ef4444"></div>
+          <div class="mockup-dot" style="background:#f59e0b"></div>
+          <div class="mockup-dot" style="background:#22c55e"></div>
+          <div class="mockup-bar-title">Racing Club Zaragoza — Admin</div>
+        </div>
+        <div class="mockup-nav">
+          <div class="mnav-item act">Jugadores</div>
+          <div class="mnav-item">Asistencia</div>
+          <div class="mnav-item">Notas</div>
+          <div class="mnav-item">Finanzas</div>
+          <div class="mnav-item">🔔 Push</div>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-section-title">Resumen</div>
+          <div class="mockup-cards">
+            <div class="mcard">
+              <div class="mcard-num" style="color:#60a5fa">24</div>
+              <div class="mcard-lbl">Jugadores activos</div>
+            </div>
+            <div class="mcard">
+              <div class="mcard-num" style="color:#22c55e">87%</div>
+              <div class="mcard-lbl">Asistencia media</div>
+            </div>
+          </div>
+          <div class="mockup-section-title">Jugadores</div>
+          <div class="mockup-jugadores">
+            <div class="mjug">
+              <div class="mjug-ico">⚽</div>
+              <div style="flex:1">
+                <div class="mjug-name">Marcos García</div>
+                <div class="mjug-group">Benjamín A</div>
+              </div>
+              <span class="mbadge mbadge-v">1T ✓</span>
+              <span class="mbadge mbadge-v">2T ✓</span>
+            </div>
+            <div class="mjug">
+              <div class="mjug-ico">⚽</div>
+              <div style="flex:1">
+                <div class="mjug-name">Lucía Martínez</div>
+                <div class="mjug-group">Prebenjamín</div>
+              </div>
+              <span class="mbadge mbadge-v">1T ✓</span>
+              <span class="mbadge mbadge-r">2T ✗</span>
+            </div>
+            <div class="mjug">
+              <div class="mjug-ico">⚽</div>
+              <div style="flex:1">
+                <div class="mjug-name">Pablo Ruiz</div>
+                <div class="mjug-group">Benjamín B</div>
+              </div>
+              <span class="mbadge mbadge-r">1T ✗</span>
+              <span class="mbadge mbadge-r">2T ✗</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mockup-badge bottom">
+        <div class="badge-ico">💳</div>
+        <div class="badge-text">
+          <div class="badge-title">Pago confirmado</div>
+          <div class="badge-sub">Marcos García · 2º trimestre</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EL PROBLEMA -->
+<section id="problema" style="padding-top:0">
+  <div class="container">
+    <div class="section-tag fade-in">El problema</div>
+    <h2 class="fade-in">WhatsApp y Excel<br>no son suficientes.</h2>
+    <p class="section-desc fade-in">Las escuelas de fútbol base gestionan docenas de familias con herramientas que no están hechas para eso. Resultado: caos, errores y tiempo perdido.</p>
+    <div class="problema-grid">
+      <div class="problema-card fade-in">
+        <span class="p-ico">💬</span>
+        <div class="p-title">Información dispersa</div>
+        <p class="p-text">Las notas del entrenador en WhatsApp, los pagos en una hoja de cálculo, la asistencia en papel. Todo separado, nada conectado.</p>
+      </div>
+      <div class="problema-card fade-in" style="transition-delay:.1s">
+        <span class="p-ico">📋</span>
+        <div class="p-title">Las familias no saben nada</div>
+        <p class="p-text">Sin un canal claro, los avisos importantes se pierden entre mensajes de grupo. Las familias preguntan lo mismo una y otra vez.</p>
+      </div>
+      <div class="problema-card fade-in" style="transition-delay:.2s">
+        <span class="p-ico">⏱️</span>
+        <div class="p-title">Tiempo que no vuelve</div>
+        <p class="p-text">Gestionar pagos, recordar asistencias, enviar avisos... horas cada semana que podrías dedicar a entrenar o a ti mismo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNCIONALIDADES -->
+<section class="feats-bg" id="funcionalidades">
+  <div class="container">
+    <div class="section-tag fade-in">Funcionalidades</div>
+    <h2 class="fade-in">Todo lo que necesita<br>tu escuela.</h2>
+    <p class="section-desc fade-in">Diseñado desde dentro, por alguien que dirige una escuela de fútbol base. Cada función responde a un problema real.</p>
+    <div class="feats-grid">
+      <div class="feat-item fade-in">
+        <div class="feat-ico">👥</div>
+        <div class="feat-title">Gestión de jugadores</div>
+        <p class="feat-desc">Ficha completa con datos personales, contacto familiar, foto, grupo y estado. Alta, baja y edición desde el móvil.</p>
+      </div>
+      <div class="feat-item fade-in" style="transition-delay:.05s">
+        <div class="feat-ico">✅</div>
+        <div class="feat-title">Control de asistencia</div>
+        <p class="feat-desc">Pasa lista en dos clics. Histórico de asistencias por jugador y porcentajes automáticos por grupo.</p>
+      </div>
+      <div class="feat-item fade-in" style="transition-delay:.1s">
+        <div class="feat-ico">📝</div>
+        <div class="feat-title">Notas del entrenador</div>
+        <p class="feat-desc">Cada entrenador anota observaciones por jugador. Las familias las reciben en su app con notificación push.</p>
+      </div>
+      <div class="feat-item fade-in" style="transition-delay:.15s">
+        <div class="feat-ico">💳</div>
+        <div class="feat-title">Control de pagos</div>
+        <p class="feat-desc">Estado de pagos por trimestre, cuotas personalizadas y notificación automática a la familia cuando se registra un pago.</p>
+      </div>
+      <div class="feat-item fade-in" style="transition-delay:.2s">
+        <div class="feat-ico">📅</div>
+        <div class="feat-title">Calendario y eventos</div>
+        <p class="feat-desc">Entrenamientos, partidos y eventos con detalles de lugar y hora. Las familias confirman asistencia desde su app.</p>
+      </div>
+      <div class="feat-item fade-in" style="transition-delay:.25s">
+        <div class="feat-ico">🔔</div>
+        <div class="feat-title">Notificaciones push</div>
+        <p class="feat-desc">Avisos que llegan al móvil aunque la app esté cerrada. Envío a todas las familias o a una familia concreta.</p>
+      </div>
+      <div class="feat-item fade-in" style="transition-delay:.3s">
+        <div class="feat-ico">📱</div>
+        <div class="feat-title">App para familias</div>
+        <p class="feat-desc">Portal privado donde cada familia ve la ficha de su hijo, notas, eventos, pagos y avisos. Sin descargar nada.</p>
+      </div>
+      <div class="feat-item fade-in" style="transition-delay:.35s">
+        <div class="feat-ico">🧑‍💼</div>
+        <div class="feat-title">Panel de entrenadores</div>
+        <p class="feat-desc">Acceso separado para cada entrenador. Pasan lista, añaden notas y ven sus grupos sin acceso a los datos económicos.</p>
+      </div>
+      <div class="feat-item fade-in" style="transition-delay:.4s">
+        <div class="feat-ico">📊</div>
+        <div class="feat-title">Exportación de datos</div>
+        <p class="feat-desc">Exporta listas de jugadores, asistencias y estado de pagos a Excel con un clic. Para federaciones, informes o tu propio archivo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIÉN SOY -->
+<section id="quien">
+  <div class="container">
+    <div class="quien-grid">
+      <div class="fade-in">
+        <div class="quien-tag">✓ Hecho por un director de escuela</div>
+        <div class="divider"></div>
+        <h2>No lo hizo<br>una agencia.</h2>
+        <p class="quien-text">
+          Soy Txako, profe de Educación Física y director de la Escuela de Fútbol Racing Club Zaragoza. Llevo años gestionando una escuela de fútbol base para niños de 3 a 6 años y necesitaba una herramienta que no existía.
+        </p>
+        <p class="quien-text">
+          La construí para mí. Funciona. Y ahora la ofrezco a otras escuelas que tienen el mismo problema.
+        </p>
+        <p class="quien-text">
+          No hay comerciales ni contratos complicados. Hablas directamente conmigo, me cuentas cómo funciona tu escuela y lo tenemos listo en 48 horas.
+        </p>
+        <div class="quien-firma">
+          Manuel Oriol — Txako
+          <span>Director · Escuela de Fútbol Racing Club Zaragoza</span>
+        </div>
+      </div>
+      <div class="quien-visual fade-in" style="transition-delay:.15s">
+        <div class="ql">
+          <div class="ql-item">
+            <div class="ql-check">✓</div>
+            <div>
+              <div class="ql-txt">Configuración personalizada</div>
+              <div class="ql-sub">Colores, nombre y logo de tu escuela</div>
+            </div>
+          </div>
+          <div class="ql-item">
+            <div class="ql-check">✓</div>
+            <div>
+              <div class="ql-txt">Alta en 48 horas</div>
+              <div class="ql-sub">Importamos tus jugadores actuales</div>
+            </div>
+          </div>
+          <div class="ql-item">
+            <div class="ql-check">✓</div>
+            <div>
+              <div class="ql-txt">Soporte directo por WhatsApp</div>
+              <div class="ql-sub">Sin tickets ni call centers</div>
+            </div>
+          </div>
+          <div class="ql-item">
+            <div class="ql-check">✓</div>
+            <div>
+              <div class="ql-txt">Tus datos son solo tuyos</div>
+              <div class="ql-sub">Base de datos separada e independiente</div>
+            </div>
+          </div>
+          <div class="ql-item">
+            <div class="ql-check">✓</div>
+            <div>
+              <div class="ql-txt">Sin permanencia el primer mes</div>
+              <div class="ql-sub">Prueba sin riesgo. Si no funciona, te devuelvo el dinero.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section id="precios" style="background:var(--gris-oscuro);border-top:1px solid var(--borde);border-bottom:1px solid var(--borde)">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:60px">
+      <div class="section-tag fade-in">Precios</div>
+      <h2 class="fade-in">Claro, sin sorpresas.</h2>
+      <p class="section-desc fade-in" style="margin:0 auto">Contrato anual con pago mensual. Sin costes ocultos. El precio equivale a la cuota mensual de un jugador.</p>
+    </div>
+    <div class="precios-grid">
+      <div class="precio-card fade-in">
+        <div class="precio-name">Escuela pequeña</div>
+        <div class="precio-num"><sup>€</sup>39</div>
+        <div class="precio-per">/mes · facturado anualmente</div>
+        <div class="precio-ahorro">468€/año</div>
+        <ul class="precio-feats">
+          <li>Hasta 60 jugadores</li>
+          <li>Hasta 3 entrenadores</li>
+          <li>App para familias</li>
+          <li>Notificaciones push</li>
+          <li>Control de pagos</li>
+          <li>Soporte por WhatsApp</li>
+        </ul>
+        <a href="#contacto" class="precio-btn precio-btn-outline">Empezar →</a>
+      </div>
+      <div class="precio-card destacado fade-in" style="transition-delay:.1s">
+        <div class="precio-name">Escuela mediana</div>
+        <div class="precio-num"><sup>€</sup>59</div>
+        <div class="precio-per">/mes · facturado anualmente</div>
+        <div class="precio-ahorro">Ahorras 120€ vs mensual</div>
+        <ul class="precio-feats">
+          <li>Hasta 150 jugadores</li>
+          <li>Hasta 8 entrenadores</li>
+          <li>App para familias</li>
+          <li>Notificaciones push</li>
+          <li>Control de pagos</li>
+          <li>Exportación Excel</li>
+          <li>Soporte prioritario</li>
+          <li>Alta e importación incluida</li>
+        </ul>
+        <a href="#contacto" class="precio-btn precio-btn-fill">Pedir demo gratuita →</a>
+      </div>
+      <div class="precio-card fade-in" style="transition-delay:.2s">
+        <div class="precio-name">Club / Escuela grande</div>
+        <div class="precio-num" style="font-size:38px;padding-top:8px">A medida</div>
+        <div class="precio-per"> </div>
+        <div class="precio-ahorro"> </div>
+        <ul class="precio-feats">
+          <li>Jugadores ilimitados</li>
+          <li>Entrenadores ilimitados</li>
+          <li>Múltiples categorías</li>
+          <li>Todo lo anterior</li>
+          <li>Funciones personalizadas</li>
+          <li>Formación presencial</li>
+          <li>SLA garantizado</li>
+        </ul>
+        <a href="#contacto" class="precio-btn precio-btn-outline">Hablemos →</a>
+      </div>
+    </div>
+    <p class="precio-nota fade-in">✦ El primer mes es de prueba. Si no cumple tus expectativas, te devolvemos el dinero.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container" style="text-align:center">
+    <div class="section-tag fade-in">Preguntas frecuentes</div>
+    <h2 class="fade-in">Dudas habituales.</h2>
+    <div class="faq-grid" style="margin-top:48px;text-align:left">
+      <div class="faq-item fade-in">
+        <div class="faq-q">¿Tengo que instalar algo? <span class="faq-ico">+</span></div>
+        <div class="faq-a">No. Tanto el panel de administración como el de entrenadores y la app de familias son páginas web que funcionan en cualquier móvil. Las familias entran desde el navegador, sin descargar ninguna app.</div>
+      </div>
+      <div class="faq-item fade-in">
+        <div class="faq-q">¿Qué pasa si dejo de pagar? <span class="faq-ico">+</span></div>
+        <div class="faq-a">Tus datos siguen siendo tuyos. Puedes exportar toda la información en cualquier momento. Si cancelas, te entregamos una copia completa de tu base de datos.</div>
+      </div>
+      <div class="faq-item fade-in">
+        <div class="faq-q">¿Cuánto tarda en estar listo? <span class="faq-ico">+</span></div>
+        <div class="faq-a">48 horas desde que me das los datos básicos. Si tienes una lista de jugadores en Excel, la importo directamente. La app queda configurada con el nombre y colores de tu escuela.</div>
+      </div>
+      <div class="faq-item fade-in">
+        <div class="faq-q">¿Las familias ven los datos económicos? <span class="faq-ico">+</span></div>
+        <div class="faq-a">No. Cada familia solo ve la información de su hijo: notas, asistencia, eventos y avisos. Los datos económicos y de gestión son exclusivos del administrador.</div>
+      </div>
+      <div class="faq-item fade-in">
+        <div class="faq-q">¿Cumple con el RGPD? <span class="faq-ico">+</span></div>
+        <div class="faq-a">Los datos se almacenan en servidores europeos (Google Firebase EU). Cada escuela es responsable de obtener el consentimiento de las familias, igual que con cualquier otra herramienta de gestión.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto-bg" id="contacto">
+  <div class="contacto-inner">
+    <div class="section-tag fade-in">Contacto</div>
+    <h2 class="fade-in">Pide tu demo<br>gratuita.</h2>
+    <p class="section-desc fade-in" style="margin:0 auto 0">En 20 minutos te enseño la app funcionando con datos reales. Sin compromiso. Si te interesa, lo tenemos listo en 48 horas.</p>
+    <form class="contacto-form fade-in" id="contactForm" onsubmit="enviarForm(event)">
+      <div class="form-row">
+        <div class="form-field">
+          <label>Tu nombre</label>
+          <input type="text" placeholder="Juan García" required>
+        </div>
+        <div class="form-field">
+          <label>Escuela o club</label>
+          <input type="text" placeholder="Escuela Fútbol XYZ" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Email</label>
+          <input type="email" placeholder="juan@tuescuela.es" required>
+        </div>
+        <div class="form-field">
+          <label>WhatsApp (opcional)</label>
+          <input type="tel" placeholder="+34 600 000 000">
+        </div>
+      </div>
+      <div class="form-field">
+        <label>¿Cuántos jugadores tienes?</label>
+        <select required>
+          <option value="">Selecciona...</option>
+          <option>Menos de 30</option>
+          <option>Entre 30 y 60</option>
+          <option>Entre 60 y 150</option>
+          <option>Más de 150</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>¿Algo más que quieras contarme?</label>
+        <textarea placeholder="Cuéntame cómo gestionas tu escuela ahora mismo o qué es lo que más necesitas..."></textarea>
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:16px;">
+        ⚽ Solicitar demo gratuita
+      </button>
+      <div id="formMsg">✅ ¡Recibido! Te escribo en menos de 24 horas.</div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Cór<span>ner</span></div>
+  <div class="footer-copy">Hecho con ⚽ en Zaragoza · 2025</div>
+</footer>
+
+<script>
+// Fade in on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// FAQ
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+// Form
+async function enviarForm(e) {
+  e.preventDefault();
+  var btn = e.target.querySelector('button[type=submit]');
+  btn.disabled = true; btn.textContent = 'Enviando...';
+  try {
+    var data = new FormData(e.target);
+    var res = await fetch('https://formspree.io/f/xeedvaje', {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    });
+    if (res.ok) {
+      document.getElementById('formMsg').style.display = 'block';
+      e.target.reset();
+      btn.style.display = 'none';
+    } else {
+      btn.disabled = false; btn.textContent = '⚽ Solicitar demo gratuita';
+      alert('Hubo un error. Escríbeme directamente a manuvaldespartera3@gmail.com');
+    }
+  } catch(err) {
+    btn.disabled = false; btn.textContent = '⚽ Solicitar demo gratuita';
+    alert('Hubo un error. Escríbeme directamente a manuvaldespartera3@gmail.com');
+  }
+}
+</script>
+</body>
+</html>
