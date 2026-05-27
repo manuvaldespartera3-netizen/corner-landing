@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Córner — La app para escuelas de fútbol base</title>
+<title>Córner App — La app para escuelas de fútbol base</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -774,6 +774,70 @@ footer {
 .footer-logo span { color: var(--azul-claro); }
 .footer-copy { font-size: 13px; color: var(--texto-suave); }
 
+/* ─── TESTIMONIOS ─── */
+.testimonios-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.testimonio-card {
+  background: var(--gris-oscuro);
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  padding: 32px 28px;
+  position: relative;
+  transition: transform .2s;
+}
+.testimonio-card:hover { transform: translateY(-3px); }
+.testimonio-card::before {
+  content: '"';
+  position: absolute;
+  top: 20px; right: 24px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 80px;
+  font-weight: 900;
+  color: rgba(59,130,246,.15);
+  line-height: 1;
+}
+.testimonio-stars {
+  color: #f59e0b;
+  font-size: 14px;
+  margin-bottom: 16px;
+  letter-spacing: 2px;
+}
+.testimonio-texto {
+  font-size: 15px;
+  color: var(--texto);
+  line-height: 1.7;
+  margin-bottom: 24px;
+  font-style: italic;
+}
+.testimonio-autor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.testimonio-avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  display: flex; align-items:center; justify-content:center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.testimonio-nombre {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--blanco);
+}
+.testimonio-rol {
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+@media (max-width: 900px) {
+  .testimonios-grid { grid-template-columns: 1fr; }
+}
+
 /* ─── DIVIDER ─── */
 .divider {
   width: 48px; height: 3px;
@@ -782,6 +846,167 @@ footer {
   margin-bottom: 24px;
 }
 
+/* ─── DEMO ANIMADA ─── */
+.demo-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+}
+.demo-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.demo-tab {
+  padding: 8px 18px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--borde);
+  color: var(--texto-suave);
+  background: transparent;
+  transition: all .2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.demo-tab.active, .demo-tab:hover {
+  background: rgba(26,86,219,.2);
+  border-color: var(--azul-claro);
+  color: var(--azul-brillo);
+}
+.demo-screen-wrap {
+  background: var(--gris-oscuro);
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 40px 80px rgba(0,0,0,.5);
+  position: relative;
+}
+.demo-topbar {
+  background: #080d16;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--borde);
+}
+.demo-dots { display:flex; gap:6px; }
+.demo-dot { width:11px; height:11px; border-radius:50%; }
+.demo-url {
+  flex:1;
+  background: rgba(255,255,255,.05);
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 11px;
+  color: var(--texto-suave);
+  text-align: center;
+}
+.demo-panel {
+  display: none;
+  animation: demoFadeIn .35s ease;
+}
+.demo-panel.active { display: block; }
+@keyframes demoFadeIn {
+  from { opacity:0; transform: translateY(8px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+.demo-nav-bar {
+  background: #0a1020;
+  padding: 10px 16px;
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--borde);
+  overflow-x: auto;
+}
+.demo-nav-item {
+  font-size: 10px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  color: var(--texto-suave);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: default;
+}
+.demo-nav-item.on {
+  background: rgba(26,86,219,.25);
+  color: var(--azul-brillo);
+}
+.demo-content { padding: 20px; }
+.demo-row { display: flex; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+.demo-kpi {
+  flex:1; min-width: 100px;
+  background: var(--gris);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 16px;
+}
+.demo-kpi-val {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size: 32px; font-weight:900;
+  display:block;
+}
+.demo-kpi-lbl { font-size:10px; color:var(--texto-suave); font-weight:600; text-transform:uppercase; letter-spacing:.5px; }
+.demo-table { width:100%; border-collapse:collapse; }
+.demo-table th {
+  font-size:10px; color:var(--texto-suave); font-weight:700;
+  text-transform:uppercase; letter-spacing:.5px;
+  padding: 8px 12px; text-align:left;
+  border-bottom:1px solid var(--borde);
+}
+.demo-table td {
+  font-size:12px; color:var(--texto);
+  padding: 10px 12px;
+  border-bottom:1px solid rgba(30,38,54,.5);
+  vertical-align:middle;
+}
+.demo-table tr:last-child td { border-bottom:none; }
+.demo-badge {
+  display:inline-block;
+  font-size:10px; font-weight:700;
+  padding:3px 8px; border-radius:5px;
+}
+.demo-badge-g { background:rgba(34,197,94,.15); color:#22c55e; }
+.demo-badge-r { background:rgba(239,68,68,.12); color:#ef4444; }
+.demo-badge-y { background:rgba(245,158,11,.12); color:#f59e0b; }
+.demo-badge-b { background:rgba(59,130,246,.15); color:#60a5fa; }
+.demo-avatar-row { display:flex; align-items:center; gap:8px; }
+.demo-av {
+  width:28px; height:28px; border-radius:50%;
+  background:linear-gradient(135deg,var(--azul),var(--azul-claro));
+  display:flex; align-items:center; justify-content:center;
+  font-size:12px; flex-shrink:0;
+}
+.demo-check { font-size:16px; cursor:default; }
+.demo-nota-card {
+  background:var(--gris); border:1px solid var(--borde);
+  border-radius:10px; padding:14px; margin-bottom:10px;
+}
+.demo-nota-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+.demo-nota-autor { font-size:11px; font-weight:700; color:var(--azul-brillo); }
+.demo-nota-fecha { font-size:10px; color:var(--texto-suave); }
+.demo-nota-texto { font-size:13px; color:var(--texto); line-height:1.5; }
+.demo-push-item {
+  background:var(--gris); border:1px solid var(--borde);
+  border-radius:10px; padding:14px; margin-bottom:10px;
+  display:flex; gap:12px; align-items:flex-start;
+}
+.demo-push-ico { font-size:22px; flex-shrink:0; }
+.demo-push-title { font-size:13px; font-weight:700; color:var(--blanco); }
+.demo-push-msg { font-size:12px; color:var(--texto-suave); margin-top:2px; }
+.demo-push-meta { font-size:10px; color:var(--texto-suave); margin-top:4px; }
+.demo-family-card {
+  background:var(--gris); border:1px solid var(--borde);
+  border-radius:12px; padding:18px; margin-bottom:12px;
+}
+.demo-family-title { font-size:14px; font-weight:700; color:var(--blanco); margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+.demo-family-row { display:flex; justify-content:space-between; font-size:12px; padding:6px 0; border-bottom:1px solid rgba(30,38,54,.5); }
+.demo-family-row:last-child { border-bottom:none; }
+.demo-family-lbl { color:var(--texto-suave); }
+.demo-family-val { color:var(--texto); font-weight:600; }
+.demo-progress { height:6px; background:rgba(255,255,255,.08); border-radius:3px; overflow:hidden; margin-top:4px; }
+.demo-progress-bar { height:100%; border-radius:3px; background:linear-gradient(90deg,var(--azul),var(--azul-claro)); }
 /* ─── ANIMATE IN ─── */
 .fade-in {
   opacity: 0;
@@ -816,7 +1041,7 @@ footer {
 
 <!-- NAV -->
 <nav>
-  <div class="logo">Cór<span>ner</span></div>
+  <div class="logo">Córner<span>App</span></div>
   <ul class="nav-links">
     <li><a href="#funcionalidades">Funcionalidades</a></li>
     <li><a href="#precios">Precios</a></li>
@@ -831,8 +1056,8 @@ footer {
   <div class="hero-glow2"></div>
   <div class="hero-inner">
     <div class="fade-in">
-      <div class="hero-tag">Para escuelas de fútbol base</div>
-      <h1>Gestiona tu<em>escuela sin</em>caos.</h1>
+      <div class="hero-tag">Córner App · Para escuelas de fútbol base</div>
+      <h1>Tu escuela,<em>sin caos,</em>desde cualquier sitio.</h1>
       <p class="hero-desc">
         Jugadores, entrenadores, asistencia, pagos, notas y notificaciones para las familias. Todo en una app que funciona desde el móvil.
       </p>
@@ -842,8 +1067,8 @@ footer {
       </div>
       <div class="hero-stats">
         <div class="stat-item">
-          <span class="stat-num">100%</span>
-          <span class="stat-lbl">Desde el móvil</span>
+          <span class="stat-num">PC+📱</span>
+          <span class="stat-lbl">Móvil y escritorio</span>
         </div>
         <div class="stat-item">
           <span class="stat-num">0€</span>
@@ -967,7 +1192,7 @@ footer {
   <div class="container">
     <div class="section-tag fade-in">Funcionalidades</div>
     <h2 class="fade-in">Todo lo que necesita<br>tu escuela.</h2>
-    <p class="section-desc fade-in">Diseñado desde dentro, por alguien que dirige una escuela de fútbol base. Cada función responde a un problema real.</p>
+    <p class="section-desc fade-in">Diseñado desde dentro, por alguien que dirige una escuela de fútbol base. Tan intuitivo que lo usarás desde el primer día, desde el móvil o desde el ordenador.</p>
     <div class="feats-grid">
       <div class="feat-item fade-in">
         <div class="feat-ico">👥</div>
@@ -1014,6 +1239,21 @@ footer {
         <div class="feat-title">Exportación de datos</div>
         <p class="feat-desc">Exporta listas de jugadores, asistencias y estado de pagos a Excel con un clic. Para federaciones, informes o tu propio archivo.</p>
       </div>
+      <div class="feat-item fade-in" style="transition-delay:.45s">
+        <div class="feat-ico">🎬</div>
+        <div class="feat-title">Vídeos y fotografías</div>
+        <p class="feat-desc">Repositorio de archivos multimedia por equipo. Sube vídeos de partidos y fotos de entrenamientos para que las familias los tengan siempre a mano.</p>
+      </div>
+      <div class="feat-item fade-in" style="transition-delay:.5s">
+        <div class="feat-ico">📢</div>
+        <div class="feat-title">Mensajes pop-up</div>
+        <p class="feat-desc">Avisos emergentes al entrar en la app. Ideales para comunicar novedades importantes o para patrocinadores que quieran visibilidad entre las familias.</p>
+      </div>
+      <div class="feat-item fade-in" style="transition-delay:.55s">
+        <div class="feat-ico">📁</div>
+        <div class="feat-title">Historial completo del jugador</div>
+        <p class="feat-desc">Cada nota, asistencia, pago y evento queda registrado desde el primer día. Un historial deportivo y administrativo exportable en cualquier momento, que no se pierde nunca.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -1023,25 +1263,32 @@ footer {
   <div class="container">
     <div class="quien-grid">
       <div class="fade-in">
-        <div class="quien-tag">✓ Hecho por un director de escuela</div>
+        <div class="quien-tag">✓ Nace de la experiencia real</div>
         <div class="divider"></div>
-        <h2>No lo hizo<br>una agencia.</h2>
+        <h2>Creado desde<br>dentro del campo.</h2>
         <p class="quien-text">
-          Soy Txako, profe de Educación Física y director de la Escuela de Fútbol Racing Club Zaragoza. Llevo años gestionando una escuela de fútbol base para niños de 3 a 6 años y necesitaba una herramienta que no existía.
+          Córner App nació en una escuela de fútbol base real, para resolver problemas reales. El responsable del proyecto es Maestro de Educación Física con titulación deportiva en fútbol de Nivel 3 UEFA — Enseñanzas Deportivas de Grado Superior.
         </p>
         <p class="quien-text">
-          La construí para mí. Funciona. Y ahora la ofrezco a otras escuelas que tienen el mismo problema.
+          No es una app hecha por una agencia que nunca ha gestionado un equipo. Llevamos años usándola con familias reales. Funciona, es útil y los datos nunca se pierden — siempre puedes recuperarlos o exportarlos cuando quieras.
         </p>
         <p class="quien-text">
-          No hay comerciales ni contratos complicados. Hablas directamente conmigo, me cuentas cómo funciona tu escuela y lo tenemos listo en 48 horas.
+          No hay comerciales ni contratos complicados. Hablas directamente con el equipo, nos cuentas cómo funciona tu escuela y lo tenemos listo en 48 horas.
         </p>
         <div class="quien-firma">
-          Manuel Oriol — Txako
-          <span>Director · Escuela de Fútbol Racing Club Zaragoza</span>
+          El equipo de Córner App
+          <span>Zaragoza · Escuela de Fútbol Racing Club Zaragoza · Nivel 3 UEFA</span>
         </div>
       </div>
       <div class="quien-visual fade-in" style="transition-delay:.15s">
         <div class="ql">
+          <div class="ql-item">
+            <div class="ql-check">✓</div>
+            <div>
+              <div class="ql-txt">App personal para cada familia y entrenador</div>
+              <div class="ql-sub">Cada usuario accede solo a lo suyo, desde móvil o PC</div>
+            </div>
+          </div>
           <div class="ql-item">
             <div class="ql-check">✓</div>
             <div>
@@ -1066,13 +1313,6 @@ footer {
           <div class="ql-item">
             <div class="ql-check">✓</div>
             <div>
-              <div class="ql-txt">Tus datos son solo tuyos</div>
-              <div class="ql-sub">Base de datos separada e independiente</div>
-            </div>
-          </div>
-          <div class="ql-item">
-            <div class="ql-check">✓</div>
-            <div>
               <div class="ql-txt">Sin permanencia el primer mes</div>
               <div class="ql-sub">Prueba sin riesgo. Si no funciona, te devuelvo el dinero.</div>
             </div>
@@ -1089,37 +1329,41 @@ footer {
     <div style="text-align:center;margin-bottom:60px">
       <div class="section-tag fade-in">Precios</div>
       <h2 class="fade-in">Claro, sin sorpresas.</h2>
-      <p class="section-desc fade-in" style="margin:0 auto">Contrato anual con pago mensual. Sin costes ocultos. El precio equivale a la cuota mensual de un jugador.</p>
+      <p class="section-desc fade-in" style="margin:0 auto">Contrato anual con pago mensual. Sin costes ocultos. Córner App se paga con la cuota de un solo jugador del club.</p>
     </div>
     <div class="precios-grid">
       <div class="precio-card fade-in">
         <div class="precio-name">Escuela pequeña</div>
-        <div class="precio-num"><sup>€</sup>39</div>
+        <div class="precio-num"><sup>€</sup>29</div>
         <div class="precio-per">/mes · facturado anualmente</div>
-        <div class="precio-ahorro">468€/año</div>
+        <div class="precio-ahorro">348€/año</div>
         <ul class="precio-feats">
-          <li>Hasta 60 jugadores</li>
-          <li>Hasta 3 entrenadores</li>
-          <li>App para familias</li>
+          <li>Hasta 25 jugadores</li>
+          <li>Entrenadores incluidos</li>
+          <li>App personal para cada familia</li>
+          <li>App personal para cada entrenador</li>
           <li>Notificaciones push</li>
           <li>Control de pagos</li>
+          <li>Repositorio de vídeos y fotos</li>
           <li>Soporte por WhatsApp</li>
         </ul>
         <a href="#contacto" class="precio-btn precio-btn-outline">Empezar →</a>
       </div>
       <div class="precio-card destacado fade-in" style="transition-delay:.1s">
         <div class="precio-name">Escuela mediana</div>
-        <div class="precio-num"><sup>€</sup>59</div>
+        <div class="precio-num"><sup>€</sup>45</div>
         <div class="precio-per">/mes · facturado anualmente</div>
-        <div class="precio-ahorro">Ahorras 120€ vs mensual</div>
+        <div class="precio-ahorro">Ahorras 2 meses vs mensual</div>
         <ul class="precio-feats">
-          <li>Hasta 150 jugadores</li>
-          <li>Hasta 8 entrenadores</li>
-          <li>App para familias</li>
+          <li>Hasta 50 jugadores</li>
+          <li>Entrenadores incluidos</li>
+          <li>App personal para cada familia</li>
+          <li>App personal para cada entrenador</li>
           <li>Notificaciones push</li>
           <li>Control de pagos</li>
+          <li>Repositorio de vídeos y fotos</li>
+          <li>Mensajes pop-up para familias</li>
           <li>Exportación Excel</li>
-          <li>Soporte prioritario</li>
           <li>Alta e importación incluida</li>
         </ul>
         <a href="#contacto" class="precio-btn precio-btn-fill">Pedir demo gratuita →</a>
@@ -1134,14 +1378,263 @@ footer {
           <li>Entrenadores ilimitados</li>
           <li>Múltiples categorías</li>
           <li>Todo lo anterior</li>
+          <li>Control de minutos jugados</li>
+          <li>Gestión de convocatorias</li>
+          <li>Historial deportivo por jugador</li>
           <li>Funciones personalizadas</li>
-          <li>Formación presencial</li>
-          <li>SLA garantizado</li>
+          <li>Formación y acompañamiento</li>
         </ul>
         <a href="#contacto" class="precio-btn precio-btn-outline">Hablemos →</a>
       </div>
     </div>
     <p class="precio-nota fade-in">✦ El primer mes es de prueba. Si no cumple tus expectativas, te devolvemos el dinero.</p>
+  </div>
+</section>
+
+<!-- DEMO ANIMADA -->
+<section style="background:var(--gris-oscuro);border-top:1px solid var(--borde);border-bottom:1px solid var(--borde)">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px">
+      <div class="section-tag fade-in">Demo interactiva</div>
+      <h2 class="fade-in">Mírala funcionar.</h2>
+      <p class="section-desc fade-in" style="margin:0 auto">Navega por las distintas secciones y comprueba lo que verías cada día.</p>
+    </div>
+    <div class="demo-wrap fade-in">
+      <div class="demo-tabs">
+        <button class="demo-tab active" onclick="showDemo('jugadores',this)">👥 Jugadores</button>
+        <button class="demo-tab" onclick="showDemo('asistencia',this)">✅ Asistencia</button>
+        <button class="demo-tab" onclick="showDemo('notas',this)">📝 Notas</button>
+        <button class="demo-tab" onclick="showDemo('push',this)">🔔 Notificaciones</button>
+        <button class="demo-tab" onclick="showDemo('familia',this)">📱 Vista familia</button>
+      </div>
+      <div class="demo-screen-wrap">
+        <div class="demo-topbar">
+          <div class="demo-dots">
+            <div class="demo-dot" style="background:#ef4444"></div>
+            <div class="demo-dot" style="background:#f59e0b"></div>
+            <div class="demo-dot" style="background:#22c55e"></div>
+          </div>
+          <div class="demo-url" id="demoUrl">tuclubracing.cornerapp.es/admin</div>
+        </div>
+
+        <!-- JUGADORES -->
+        <div class="demo-panel active" id="demo-jugadores">
+          <div class="demo-nav-bar">
+            <span class="demo-nav-item on">Jugadores</span>
+            <span class="demo-nav-item">Entrenadores</span>
+            <span class="demo-nav-item">Asistencia</span>
+            <span class="demo-nav-item">Notas</span>
+            <span class="demo-nav-item">Finanzas</span>
+            <span class="demo-nav-item">🔔 Push</span>
+          </div>
+          <div class="demo-content">
+            <div class="demo-row">
+              <div class="demo-kpi"><span class="demo-kpi-val" style="color:#60a5fa">24</span><span class="demo-kpi-lbl">Jugadores activos</span></div>
+              <div class="demo-kpi"><span class="demo-kpi-val" style="color:#22c55e">21</span><span class="demo-kpi-lbl">Pagos al día</span></div>
+              <div class="demo-kpi"><span class="demo-kpi-val" style="color:#f59e0b">3</span><span class="demo-kpi-lbl">Pendientes</span></div>
+              <div class="demo-kpi"><span class="demo-kpi-val" style="color:#a78bfa">87%</span><span class="demo-kpi-lbl">Asistencia media</span></div>
+            </div>
+            <table class="demo-table">
+              <thead><tr><th>Jugador</th><th>Grupo</th><th>1T</th><th>2T</th><th>Estado</th></tr></thead>
+              <tbody>
+                <tr><td><div class="demo-avatar-row"><div class="demo-av">⚽</div>Marcos García</div></td><td>Benjamín A</td><td><span class="demo-badge demo-badge-g">✓ Pagado</span></td><td><span class="demo-badge demo-badge-g">✓ Pagado</span></td><td><span class="demo-badge demo-badge-g">Activo</span></td></tr>
+                <tr><td><div class="demo-avatar-row"><div class="demo-av">⚽</div>Lucía Martínez</div></td><td>Prebenjamín</td><td><span class="demo-badge demo-badge-g">✓ Pagado</span></td><td><span class="demo-badge demo-badge-r">✗ Pendiente</span></td><td><span class="demo-badge demo-badge-g">Activo</span></td></tr>
+                <tr><td><div class="demo-avatar-row"><div class="demo-av">⚽</div>Pablo Ruiz</div></td><td>Benjamín B</td><td><span class="demo-badge demo-badge-r">✗ Pendiente</span></td><td><span class="demo-badge demo-badge-r">✗ Pendiente</span></td><td><span class="demo-badge demo-badge-g">Activo</span></td></tr>
+                <tr><td><div class="demo-avatar-row"><div class="demo-av">⚽</div>Sofía López</div></td><td>Prebenjamín</td><td><span class="demo-badge demo-badge-g">✓ Pagado</span></td><td><span class="demo-badge demo-badge-g">✓ Pagado</span></td><td><span class="demo-badge demo-badge-g">Activo</span></td></tr>
+                <tr><td><div class="demo-avatar-row"><div class="demo-av">⚽</div>Hugo Sánchez</div></td><td>Benjamín A</td><td><span class="demo-badge demo-badge-g">✓ Pagado</span></td><td><span class="demo-badge demo-badge-b">— Sin asignar</span></td><td><span class="demo-badge demo-badge-g">Activo</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ASISTENCIA -->
+        <div class="demo-panel" id="demo-asistencia">
+          <div class="demo-nav-bar">
+            <span class="demo-nav-item">Jugadores</span>
+            <span class="demo-nav-item">Entrenadores</span>
+            <span class="demo-nav-item on">Asistencia</span>
+            <span class="demo-nav-item">Notas</span>
+            <span class="demo-nav-item">Finanzas</span>
+          </div>
+          <div class="demo-content">
+            <div class="demo-row" style="align-items:center;margin-bottom:18px">
+              <div style="font-size:14px;font-weight:700;color:var(--blanco)">📅 Martes 20 mayo · ESCUELA</div>
+              <div style="margin-left:auto;display:flex;gap:8px">
+                <span class="demo-badge demo-badge-g">✓ 7 presentes</span>
+                <span class="demo-badge demo-badge-r">✗ 2 ausentes</span>
+              </div>
+            </div>
+            <table class="demo-table">
+              <thead><tr><th>Jugador</th><th>Asistencia</th><th>% Total</th><th>Observación</th></tr></thead>
+              <tbody>
+                <tr><td><div class="demo-avatar-row"><div class="demo-av">⚽</div>Marcos García</div></td><td><span class="demo-check">✅</span></td><td><div style="min-width:80px"><div style="font-size:11px;margin-bottom:3px;color:#22c55e">92%</div><div class="demo-progress"><div class="demo-progress-bar" style="width:92%"></div></div></div></td><td style="color:var(--texto-suave);font-size:11px">—</td></tr>
+                <tr><td><div class="demo-avatar-row"><div class="demo-av">⚽</div>Hugo Sánchez</div></td><td><span class="demo-check">✅</span></td><td><div style="min-width:80px"><div style="font-size:11px;margin-bottom:3px;color:#22c55e">88%</div><div class="demo-progress"><div class="demo-progress-bar" style="width:88%"></div></div></div></td><td style="color:var(--texto-suave);font-size:11px">—</td></tr>
+                <tr><td><div class="demo-avatar-row"><div class="demo-av">⚽</div>Pablo Ruiz</div></td><td><span class="demo-check">❌</span></td><td><div style="min-width:80px"><div style="font-size:11px;margin-bottom:3px;color:#f59e0b">61%</div><div class="demo-progress"><div class="demo-progress-bar" style="width:61%;background:linear-gradient(90deg,#f59e0b,#fbbf24)"></div></div></div></td><td style="color:var(--texto-suave);font-size:11px">Aviso enviado</td></tr>
+                <tr><td><div class="demo-avatar-row"><div class="demo-av">⚽</div>Sofía López</div></td><td><span class="demo-check">✅</span></td><td><div style="min-width:80px"><div style="font-size:11px;margin-bottom:3px;color:#22c55e">95%</div><div class="demo-progress"><div class="demo-progress-bar" style="width:95%"></div></div></div></td><td style="color:var(--texto-suave);font-size:11px">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- NOTAS -->
+        <div class="demo-panel" id="demo-notas">
+          <div class="demo-nav-bar">
+            <span class="demo-nav-item">Jugadores</span>
+            <span class="demo-nav-item">Entrenadores</span>
+            <span class="demo-nav-item">Asistencia</span>
+            <span class="demo-nav-item on">Notas</span>
+            <span class="demo-nav-item">Finanzas</span>
+          </div>
+          <div class="demo-content">
+            <div class="demo-nota-card">
+              <div class="demo-nota-header">
+                <span class="demo-nota-autor">🏆 Logro · Marcos García</span>
+                <span class="demo-nota-fecha">20 may · Íñigo Garriga</span>
+              </div>
+              <p class="demo-nota-texto">Hoy Marcos ha conseguido controlar el balón con ambos pies por primera vez. Ha trabajado muy bien la concentración. ¡Gran sesión!</p>
+            </div>
+            <div class="demo-nota-card">
+              <div class="demo-nota-header">
+                <span class="demo-nota-autor">📝 Nota · Sofía López</span>
+                <span class="demo-nota-fecha">18 may · Íñigo Garriga</span>
+              </div>
+              <p class="demo-nota-texto">Sofía muestra mucha iniciativa en los juegos colectivos. Propongo trabajar en casa el saltar a la pata coja para ganar coordinación.</p>
+            </div>
+            <div class="demo-nota-card">
+              <div class="demo-nota-header">
+                <span class="demo-nota-autor">⚠️ Urgente · Pablo Ruiz</span>
+                <span class="demo-nota-fecha">15 may · Admin</span>
+              </div>
+              <p class="demo-nota-texto">Recordamos a la familia que el pago del 2º trimestre sigue pendiente. Por favor, contactar con la escuela esta semana.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PUSH -->
+        <div class="demo-panel" id="demo-push">
+          <div class="demo-nav-bar">
+            <span class="demo-nav-item">Jugadores</span>
+            <span class="demo-nav-item">Asistencia</span>
+            <span class="demo-nav-item">Notas</span>
+            <span class="demo-nav-item on">🔔 Notificaciones Push</span>
+          </div>
+          <div class="demo-content">
+            <div style="font-size:12px;color:var(--texto-suave);margin-bottom:14px;font-weight:600;text-transform:uppercase;letter-spacing:.5px">Enviadas recientemente</div>
+            <div class="demo-push-item">
+              <div class="demo-push-ico">🏆</div>
+              <div>
+                <div class="demo-push-title">¡Nuevo logro! — Íñigo Garriga</div>
+                <div class="demo-push-msg">Marcos ha conseguido controlar el balón con ambos pies. ¡Gran sesión!</div>
+                <div class="demo-push-meta">Hace 2 horas · Solo familia de Marcos</div>
+              </div>
+            </div>
+            <div class="demo-push-item">
+              <div class="demo-push-ico">📅</div>
+              <div>
+                <div class="demo-push-title">Partido este sábado ⚽</div>
+                <div class="demo-push-msg">Concentración a las 10:30h en el Campo Municipal de La Jota. ¡Ánimo a todos!</div>
+                <div class="demo-push-meta">Ayer · Todas las familias · 24 enviados</div>
+              </div>
+            </div>
+            <div class="demo-push-item">
+              <div class="demo-push-ico">💳</div>
+              <div>
+                <div class="demo-push-title">Pago confirmado</div>
+                <div class="demo-push-msg">Hemos registrado el pago del 1er trimestre. ¡Gracias!</div>
+                <div class="demo-push-meta">Hace 3 días · Solo familia de Lucía</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VISTA FAMILIA -->
+        <div class="demo-panel" id="demo-familia">
+          <div class="demo-nav-bar">
+            <span class="demo-nav-item on">Inicio</span>
+            <span class="demo-nav-item">Notas</span>
+            <span class="demo-nav-item">Calendario</span>
+            <span class="demo-nav-item">Avisos</span>
+            <span class="demo-nav-item">Multimedia</span>
+          </div>
+          <div class="demo-content">
+            <div class="demo-family-card">
+              <div class="demo-family-title">⚽ Marcos García · ESCUELA</div>
+              <div class="demo-family-row"><span class="demo-family-lbl">Entrenador</span><span class="demo-family-val">Pep Guardiola</span></div>
+              <div class="demo-family-row"><span class="demo-family-lbl">Asistencia temporada</span><span class="demo-family-val" style="color:#22c55e">92% ↑</span></div>
+              <div class="demo-family-row"><span class="demo-family-lbl">Último entrenamiento</span><span class="demo-family-val">Martes 20 may ✅</span></div>
+              <div class="demo-family-row"><span class="demo-family-lbl">Pago 1T</span><span class="demo-family-val" style="color:#22c55e">✓ Confirmado</span></div>
+              <div class="demo-family-row"><span class="demo-family-lbl">Pago 2T</span><span class="demo-family-val" style="color:#22c55e">✓ Confirmado</span></div>
+            </div>
+            <div class="demo-nota-card">
+              <div class="demo-nota-header">
+                <span class="demo-nota-autor">🏆 Logro · Pep Guardiola</span>
+                <span class="demo-nota-fecha">20 may</span>
+              </div>
+              <p class="demo-nota-texto">Hoy Marcos ha conseguido controlar el balón con ambos pies por primera vez. ¡Gran sesión, sigue así!</p>
+            </div>
+            <div class="demo-nota-card">
+              <div class="demo-nota-header">
+                <span class="demo-nota-autor">📝 Nota · Pep Guardiola</span>
+                <span class="demo-nota-fecha">13 may</span>
+              </div>
+              <p class="demo-nota-texto">Marcos está mejorando mucho su relación con los compañeros. Muy participativo en los juegos de equipo. Le encanta la actividad.</p>
+            </div>
+            <div class="demo-nota-card">
+              <div class="demo-nota-header">
+                <span class="demo-nota-autor">⭐ Valoración · Pep Guardiola</span>
+                <span class="demo-nota-fecha">6 may</span>
+              </div>
+              <p class="demo-nota-texto">Primera semana fantástica. Se ha adaptado muy rápido al grupo. Tiene mucha energía y ganas de aprender.</p>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- fin demo-screen-wrap -->
+    </div><!-- fin demo-wrap -->
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section style="background:var(--negro);padding-top:0">
+  <div class="container">
+    <div class="section-tag fade-in">Lo que dicen las familias</div>
+    <h2 class="fade-in">Cuando funciona,<br>se nota.</h2>
+    <p class="section-desc fade-in">A esta edad, las familias están muy atentas a todo. Estos son algunos de sus comentarios.</p>
+    <div class="testimonios-grid">
+      <div class="testimonio-card fade-in">
+        <div class="testimonio-stars">★★★★★</div>
+        <p class="testimonio-texto">Al principio pensé que era demasiado para una escuela de estas edades. Pero cuando empecé a ver que podía seguir todo lo que tiene que ver con la actividad de mi hijo... me encantó. Todo lo del fútbol está ahí, al alcance de la mano. Muy cómodo.</p>
+        <div class="testimonio-autor">
+          <div class="testimonio-avatar" style="background:rgba(59,130,246,.15);">👩</div>
+          <div>
+            <div class="testimonio-nombre">Laura M.</div>
+            <div class="testimonio-rol">Madre de Mateo, 4 años</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonio-card fade-in" style="transition-delay:.1s">
+        <div class="testimonio-stars">★★★★★</div>
+        <p class="testimonio-texto">Se nota que se lo toman en serio y que cuidan todos los detalles. Todo está claro y es transparente. Como padre, eso te da una tranquilidad que no te dan otros sitios.</p>
+        <div class="testimonio-autor">
+          <div class="testimonio-avatar" style="background:rgba(34,197,94,.1);">👨</div>
+          <div>
+            <div class="testimonio-nombre">Javier R.</div>
+            <div class="testimonio-rol">Padre de Claudia, 5 años</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonio-card fade-in" style="transition-delay:.2s">
+        <div class="testimonio-stars">★★★★★</div>
+        <p class="testimonio-texto">No es solo que jueguen al fútbol. Nos sentimos parte de algo. La app nos mantiene conectados y nos acerca a los entrenadores. Y lo mejor es que nos visibilizan lo que ocurre dentro del campo — eso no lo hace nadie más.</p>
+        <div class="testimonio-autor">
+          <div class="testimonio-avatar" style="background:rgba(245,158,11,.1);">👩</div>
+          <div>
+            <div class="testimonio-nombre">Ana T.</div>
+            <div class="testimonio-rol">Madre de Bruno, 3 años</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1153,7 +1646,7 @@ footer {
     <div class="faq-grid" style="margin-top:48px;text-align:left">
       <div class="faq-item fade-in">
         <div class="faq-q">¿Tengo que instalar algo? <span class="faq-ico">+</span></div>
-        <div class="faq-a">No. Tanto el panel de administración como el de entrenadores y la app de familias son páginas web que funcionan en cualquier móvil. Las familias entran desde el navegador, sin descargar ninguna app.</div>
+        <div class="faq-a">Solo instalar la app de tu escuela — es un proceso de un clic desde el móvil, como cualquier otra app. A partir de ahí, familias y entrenadores acceden desde su propio icono en la pantalla de inicio, sin pasar por el navegador.</div>
       </div>
       <div class="faq-item fade-in">
         <div class="faq-q">¿Qué pasa si dejo de pagar? <span class="faq-ico">+</span></div>
@@ -1226,9 +1719,22 @@ footer {
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo">Cór<span>ner</span></div>
-  <div class="footer-copy">Hecho con ⚽ en Zaragoza · 2025</div>
+  <div class="footer-logo">Córner<span>App</span></div>
+  <div class="footer-copy">Hecho con ⚽ en Zaragoza · © Córner App 2025</div>
 </footer>
+
+<!-- WHATSAPP FLOTANTE -->
+<a href="https://wa.me/34658652829?text=Hola%2C%20me%20interesa%20saber%20m%C3%A1s%20sobre%20C%C3%B3rner%20App" 
+   target="_blank"
+   style="position:fixed;bottom:28px;right:28px;z-index:999;width:56px;height:56px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.5);transition:transform .2s;"
+   onmouseover="this.style.transform='scale(1.1)'"
+   onmouseout="this.style.transform='scale(1)'"
+   title="Escríbenos por WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.532 5.86L.057 23.998l6.305-1.654A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.368l-.36-.214-3.733.979 1-3.642-.235-.374A9.818 9.818 0 1112 21.818z"/>
+  </svg>
+</a>
 
 <script>
 // Fade in on scroll
@@ -1238,6 +1744,22 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.1 });
 document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// DEMO
+function showDemo(id, btn) {
+  document.querySelectorAll('.demo-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.demo-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('demo-' + id).classList.add('active');
+  btn.classList.add('active');
+  var urls = {
+    jugadores: 'tuclubracing.cornerapp.es/admin/jugadores',
+    asistencia: 'tuclubracing.cornerapp.es/admin/asistencia',
+    notas: 'tuclubracing.cornerapp.es/admin/notas',
+    push: 'tuclubracing.cornerapp.es/admin/push',
+    familia: 'tuclubracing.cornerapp.es/family'
+  };
+  document.getElementById('demoUrl').textContent = urls[id];
+}
 
 // FAQ
 document.querySelectorAll('.faq-item').forEach(item => {
